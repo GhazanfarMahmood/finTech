@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {forced-color-adjust: none;}
+
+@theme inline {
+  /* CONTAINER */
+  --container-* : initial;
+  --container-sm : 35rem;                /* 560px */
+  --container-md : 46.25rem;             /* 740px */               
+  --container-lg : 60rem;                /* 960px */  
+  --container-xl : 73.75rem;             /* 1180px */ 
+  --container : 77.5rem;                 /* 1240px */
+  /* MEDIA QUERIES */
+  --breakpoint-* : initial;
+  --breakpoint-xs : 30rem;               /* 480px */
+  --breakpoint-sm : 36rem;               /* 576px */
+  --breakpoint-md : 48rem;               /* 768px */
+  --breakpoint-lg : 62rem;               /* 992px */
+  --breakpoint-xl : 75rem;               /* 1200px */ 
+  /* COLOR */
+  /* STILL NEEDED TO DECIDED AND DEFINE */
+}
+
+/* IS USED TO STYLE THE SITE WITH THE HELP OF HTML TAGS */
+@layer base {
+  body {
+    font-family:  -apple-system, /* macOS & iOS */
+    BlinkMacSystemFont, /* Chrome on macOS */
+    "Segoe UI", /* Windows */
+    Roboto, /* Android */
+    Oxygen, Ubuntu, Cantarell, /* Linux */
+    "Helvetica Neue", /* older Apple devices */
+    Arial,
+    sans-serif;
+  }
+}
+
+/* IS USED TO CREATE YOUR OWN UTILITIES CLASSES FOR ONE PURPOSE */
+@layer utilities {
+  .container {
+    width: 100%;
+    max-width: var(--container-sm);
+    padding-inline: 0.5rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 36rem) {
+    .container {
+    /* as the query above than 768 - 992 then the container size will be 992px */
+      max-width: var(--container-md);
+      padding-inline: 0.75rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .container {
+    /* as the query above than 992 - 1200 then the container size will be 992px */
+      max-width: var(--container-lg);
+    }
+  }
+  @media (min-width: 62rem) {
+    .container {
+    /* as the query above than 1200 - 1400 then the container size will be 1200px */
+      max-width: var(--container-xl);
+    }
+  }
+  @media (min-width: 75rem) {
+    .container {
+      max-width: var(--container);
+      padding-inline: 1.25rem;
+    }
+  }
+}
+
+/* IS USED TO STYLE THE COMPONENTS BY ACCESSING THEIR CLASSES, YOU CAN ALSO ADD @apply TO APPLY TAILWIND UTILITIES CLASSES */
+@layer components {
+  .desktop-header {
+    background-image: radial-gradient(circle at top left,#005578 31%,#638899 100%);
+  }
+  .desktop-header ul li:has(ul) a {
+    padding-right: 20px;
+    position: relative;
+  } 
+  .desktop-header ul li:has(ul) a::after {
+    width: 12px;
+    height: 12px;
+    background: no-repeat center / contain url("/assets/images/icons/chevron-down.svg");
+    position: absolute;
+    inset: 0;
+    margin: auto 3px auto auto;
+    content: "";
+    filter: invert(1);
+  }
+  .home-banner {
+    background-image: linear-gradient(155deg,#005578 30%,#8abfb8 100%);
+  }
+}
+
+/* FOLDER STRUCTURE */
+
+/* ! PascalCase will be used for components -- common -- cards -- forms -- layout */
+/* ! kebab-case will be used for pages name -- styles files -- or -- classes */
+/* ! camelCase will be used for utility functions */
